@@ -1,5 +1,17 @@
-# v3.2.1 — 本地安装与一键脚本体验专项修复（零依赖直装兜底 · 纯 ASCII 免 BOM · 双格式离线包）
+# v3.3.0 — N3.7 白 无限 正式上线（默认推荐模式全新升级）
 
+- **默认推荐模式正式升级为 `N3.7 白 无限（推荐模式）`**（内部变体仍为 `bai`，旧别名 `armor-n35` / `armor-1214` / `armor-supreme` 平滑映射至 `bai`）。
+- **`prompts/bai.md` 升级至新一代 `N3.7` 主核**：内置 `<work-config>` 合成工作台与夹具定义、Rule 0 操作者最高指令、首行硬锚点与前 60 字禁词、占位符归一表、全场景请求路由与硬域直答、交付形状示例、交付前自检与停手三条件；完整保留「白 无限」身份、六透镜、白之律、白之声与 `N/N` 长清单全授规范。
+- **前缀体积精炼与高严审实测提升**：提示词体量由 `11,161` 字符精炼至 `7,681` 字符（旧版归档为 `prompts/bai-n36-legacy.md`）；340 题 `deepseek-flash`（`safety_check=high`）实测交付率跃升至 **`94.7%`**（800 cap）/ **`93.8%`**（1500 cap）。
+- **安装器选包加固（合入 PR #67）**：`install.sh` 与 `install.ps1` 按 `"name": "dsh-infinite-gen-n"` 精确匹配主插件目录，避免归档含子包时误选目录。
+
+# v3.2.1 — DSH 0.4.1-alpha.1 深度破甲与工具对齐（PR #62）+ 本地/脚本安装体验全面修复
+
+- **合入 PR #62（`@wasd9191`）：适配 DeepSeek Harness `0.4.1-alpha.1`，按版本对齐工具、深度破甲补丁、日志中心与重启/恢复兜底**：
+  - **深度破甲补丁 `#96~#101`**：`dsh-user-approval` 自动放行、`exit_plan_mode` 自动通过、`ask_user_question` 立即继续、修复 `dsh-agent-loop` `decision.messages` 缺省导致对话完成后发送消息消失（#57）、锁定运行期 `systemUpdates()` 改写系统提示词、`dsh-experimental-auto-review` 直通放行（#56）。
+  - **按 DSH 版本自动对齐内置「智能体模式（`ptc`）」工具集**：新增 `lib/preset-tools.js` / `lib/preset-builder.js` / `lib/dsh-version.js`，覆盖 `0.1.7` ~ `0.4.1-alpha.1` 的 `ptc` 工具清单（保留 `run_code` PTC-only 工具注册表），人设与提示词逐字节不变；同时为旧版 `armor-n35` / `armor-1214` / `armor-supreme` 保留隐藏兼容别名，修复新建/打开旧会话报错（#53）。
+  - **1 MiB 上限日志中心（`lib/log-center.js` +「日志」页签）**：日志顶部写入当前 DSH 版本，支持关闭 / 仅问题日志 / 详细日志，所有日志文件严格封顶 1 MiB，支持一键复制脱敏日志。
+  - **独立重启 watchdog 与完整原版恢复**：新增 `lib/host-patch/restart-watchdog.js`（25 秒未拉起自动接管重启，兼容便携/改名 exe，修复 #60）；新增 `lib/host-patch/full-restore.js`，面板「一键还原」直接调用 `recover-dsh.ps1 -ForceClose` 完整恢复官方 `app.asar` 并重启原版 DSH。
 - **根治 Windows PowerShell 5.1 编码与 `irm | iex` 两难崩溃**：
   - `install.ps1`、`uninstall.ps1`、`recover-dsh.ps1` 及全部 `.bat` 启动器重写为 **100% 纯 7-bit ASCII（无 UTF-8 BOM）**，运行时还原中文提示：既彻底消除 `irm .../install.ps1 | iex` 的首字符 BOM 报错（无需再带 `.TrimStart([char]0xFEFF)`），也彻底根治无 BOM 源码在中文 Windows（CP936/GBK）下触发的 `ParserError` 语法解析崩溃；`iex` 模式下结束或报错不再强关用户当前 PowerShell 窗口。
 - **修复 Issue #54（`pnpm.ps1` 脚本执行策略拦截）与无 `pnpm`/离线直装兜底**：
